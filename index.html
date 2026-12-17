@@ -91,6 +91,16 @@ button{cursor:pointer}
 #inst>div{flex:1}#inst b{display:block;font-size:15px}#inst small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
 #appLink{position:fixed;left:calc(env(safe-area-inset-left) + 10px);bottom:calc(var(--sh,0px) + env(safe-area-inset-bottom) + 30px);z-index:3;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:20px;font-weight:600;font-size:13.5px;color:var(--ink);text-decoration:none;max-width:calc(100vw - 80px);transition:bottom .2s}
 #appLink i{width:10px;height:10px;border-radius:50%;background:#1e88e5;flex:none}
+#where{position:absolute;top:calc(100% + 4px);right:calc(env(safe-area-inset-right) + 10px);width:max-content;max-width:min(250px,64vw);padding:9px 13px 10px;border:0;text-align:left;display:grid;gap:2px;font-size:13px;line-height:1.3}
+#where>b{display:flex;gap:7px;align-items:baseline;font-size:15px;font-weight:800;line-height:1.2}
+#where>b i{flex:none;width:9px;height:9px;border-radius:50%;background:#1e88e5}
+#where.old>b i{background:#8a99a3}
+#wName{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#wSub{color:var(--mute);font-size:12.5px}
+#where .sp{display:flex;align-items:baseline;gap:5px;margin-top:5px;padding-top:6px;border-top:1px solid var(--line)}
+#wSpd{font-size:21px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#wMode{color:var(--mute);font-size:12.5px;margin-left:2px}
+@media(max-width:759px){#res:not([hidden])~#where{display:none}}
 #attr{position:fixed;left:calc(env(safe-area-inset-left) + 8px);bottom:calc(var(--sh,0px) + env(safe-area-inset-bottom) + 6px);font-size:11px;color:var(--mute);z-index:2;background:color-mix(in srgb,var(--bg) 75%,transparent);padding:1px 6px;border-radius:6px;transition:bottom .2s}
 #attr a{color:inherit}
 #status{position:fixed;left:50%;top:50%;translate:-50% -50%;font-weight:600;color:var(--mute);z-index:1;text-align:center}
@@ -109,6 +119,7 @@ button{cursor:pointer}
   #ctrl{bottom:calc(env(safe-area-inset-bottom) + 14px)}
   #attr{left:auto;right:64px;bottom:8px}
   #trailPill,#appLink{left:auto;right:64px;bottom:34px}
+  #where{position:fixed;top:calc(env(safe-area-inset-top) + 10px)}
 }
 @media(prefers-reduced-motion:reduce){#ctrl,#attr{transition:none}}
 </style>
@@ -135,6 +146,7 @@ button{cursor:pointer}
   <div id="chips" role="toolbar" aria-label="Categories"></div>
   <div id="inst" class="card" hidden><div><b>Install IITB Map</b><small id="instTxt"></small></div><button type="button" class="btn pri" id="instGo">Install</button><button type="button" class="ib" id="instX" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div id="res" class="card" hidden></div>
+  <button type="button" id="where" class="card" hidden aria-label="Where you are. Tap to centre the map on you."><b><i></i><span id="wName">Finding you…</span></b><span id="wSub">Waiting for GPS</span><span class="sp"><span id="wSpd">–</span><span>km/h</span><span id="wMode"></span></span></button>
 </header>
 
 <div id="ctrl">
@@ -1020,17 +1032,21 @@ function onPos(pos) {
   const c = pos.coords, o = D.o, first = !me;
   me = { x: (c.longitude - o[1]) * o[3] * o[4], y: -(c.latitude - o[0]) * o[2] * o[4], acc: (c.accuracy || 20) * o[4], t: Date.now() };
   if ((c.accuracy || 99) <= 40) addTrail(me.x, me.y, me.t);
+  locErr = false; updSpeed(c, me.t);
   if (Date.now() - lastCompass > 3000 && c.heading != null && !isNaN(c.heading) && (c.speed || 0) > 0.6) setHeading(c.heading);
   const vb = D.vb, inside = me.x > vb[0] && me.x < vb[2] && me.y > vb[1] && me.y < vb[3];
   if (first) {
     if (inside) { follow = true; flyTo(meP(), Math.max(k, 1.4)); } else toast('You seem to be outside the campus map area');
     updateLocBtn();
   } else if (follow && inside && !anim) centerOnMe(500);
-  liveRoute(); updatePill(); redraw();
+  liveRoute(); updatePill(); updateWhere(); redraw();
 }
 function onPosErr(err) {
-  if (err.code === 1) { tracking = false; follow = false; updateLocBtn(); updatePill(); toast('Location is blocked. Allow location for this site in your browser settings, then tap the button again.'); }
-  else if (!me) toast('Waiting for a GPS fix…');
+  if (err.code === 1) {
+    if (watchId != null) navigator.geolocation.clearWatch(watchId);
+    watchId = null; tracking = false; follow = false; locErr = true; updateLocBtn(); updatePill(); updateWhere();
+    if (byTap) toast('Location is blocked. Allow location for this site in your browser settings, then tap again.');
+  } else if (!me && byTap) toast('Waiting for a GPS fix…');
 }
 function startTracking() {
   if (watchId == null) watchId = navigator.geolocation.watchPosition(onPos, onPosErr, { enableHighAccuracy: true, maximumAge: 2000, timeout: 25000 });
@@ -1086,17 +1102,103 @@ function drawMe(P) {
   ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 6; ctx.fill(); ctx.shadowBlur = 0;
   ctx.beginPath(); ctx.arc(x, y, 6.5, 0, 7); ctx.fillStyle = col; ctx.fill();
 }
-if (!framed && 'geolocation' in navigator) {
-  $('#loc').hidden = false;
-  $('#loc').addEventListener('click', () => {
-    startCompass();
-    if (!tracking) startTracking();
-    if (me) { follow = true; updateLocBtn(); flyTo(meP(), Math.max(k, 1.2)); }
-    else toast('Finding you…');
-  });
-  // pick up again on reload if location was already allowed
-  if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'geolocation' }).then(s => { if (s.state === 'granted') { startCompass(); startTracking(); } }).catch(() => {});
+function locate() {
+  byTap = true; locErr = false;
+  startCompass();
+  if (!tracking) startTracking();
+  if (me) { follow = true; updateLocBtn(); flyTo(meP(), Math.max(k, 1.2)); }
+  else toast('Finding you…');
+  updateWhere();
 }
+const canLocate = !framed && 'geolocation' in navigator;
+if (canLocate) {
+  $('#loc').hidden = false;
+  $('#loc').addEventListener('click', locate);
+  $('#where').addEventListener('click', locate);
+}
+
+// ---------- where am I: the place you are in or nearest to, and how fast you are moving
+let spd = null, fixes = [], nearP = null, locErr = false, byTap = false;
+const disp = p => { const n = nicksOf(p)[0]; return (LABEL[p.name] || p.name) + (n ? ' (' + n + ')' : ''); };
+const dirTo = (a, b) => DIR8[Math.round(bearing(a, b) / 45) % 8];
+function onCampus(x, y) { let n = 0; for (const r of D.campus) if (pip(x, y, r)) n++; return n % 2 === 1; }
+function inBuilding(x, y) {
+  for (let i = 0; i < D.bld.length; i++) {
+    const b = bldBox[i]; if (!bldPlace[i] || x < b[0] || x > b[2] || y < b[1] || y > b[3]) continue;
+    if (pip(x, y, D.bld[i][1])) return bldPlace[i];
+  }
+  return null;
+}
+function nearestPlace(x, y) {
+  // closest named place, leaning slightly towards well-known ones; sticks with the last answer unless another is clearly closer
+  const eff = q => Math.hypot(q.x - x, q.y - y) / S - Math.min(q.rank, 6) * 3;
+  let best = null, bd = 1e18;
+  for (const q of places) { if (q.rank < 1 || q.cat === 'road' || q.cat === 'water_body') continue; const d = eff(q); if (d < bd) { bd = d; best = q; } }
+  if (nearP && nearP !== best && places.includes(nearP) && eff(nearP) < bd + 6) best = nearP;
+  return nearP = best;
+}
+function nearRoad(x, y) {
+  let best = null, bd = 14 * S;
+  for (const w of RW) {
+    const nm = NAMES[w[1]]; if (!nm) continue;
+    for (let i = 3; i < w.length; i++) {
+      const ax = rn[2 * w[i - 1]], ay = rn[2 * w[i - 1] + 1], dx = rn[2 * w[i]] - ax, dy = rn[2 * w[i] + 1] - ay, L = dx * dx + dy * dy;
+      const t = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0, d = Math.hypot(ax + t * dx - x, ay + t * dy - y);
+      if (d < bd) { bd = d; best = nm; }
+    }
+  }
+  return best;
+}
+function updSpeed(c, t) {
+  fixes.push({ x: me.x, y: me.y, t, acc: c.accuracy || 20 });
+  while (fixes.length > 2 && t - fixes[0].t > 20000) fixes.shift();
+  let v = null;
+  if (typeof c.speed === 'number' && !isNaN(c.speed) && c.speed >= 0) v = c.speed;
+  else {
+    // no speed from the phone: distance over the last ~8 seconds, ignoring GPS wobble
+    let f = null; for (let i = fixes.length - 2; i >= 0; i--) if (t - fixes[i].t >= 8000 || i === 0) { f = fixes[i]; break; }
+    if (f && t - f.t >= 3000 && (c.accuracy || 20) <= 60) { const d = Math.hypot(me.x - f.x, me.y - f.y) / S; v = d < 0.3 * Math.max(c.accuracy || 20, f.acc) ? 0 : d / ((t - f.t) / 1000); }
+    // a GPS jump (bad fix, coming out of a building) is not real movement: start measuring again from here
+    if (v != null && v > 45) { v = null; fixes = [fixes[fixes.length - 1]]; }
+  }
+  if (v != null) spd = spd == null ? v : spd + (v - spd) * 0.5;
+}
+const ago = s => s < 90 ? Math.round(s) + ' s ago' : Math.round(s / 60) + ' min ago';
+function updateWhere() {
+  if (!canLocate) return;
+  const w = $('#where'), nm = $('#wName'), sub = $('#wSub'), sp = $('#wSpd'), md = $('#wMode');
+  w.hidden = false;
+  if (!me || !D) {
+    w.classList.add('old');
+    nm.textContent = locErr ? 'Location is off' : 'Finding you…';
+    sub.textContent = locErr ? 'Tap to try again' : 'Waiting for GPS';
+    sp.textContent = '–'; md.textContent = ''; return;
+  }
+  const x = me.x, y = me.y, age = (Date.now() - me.t) / 1000, accM = me.acc / S, bits = [];
+  let name;
+  if (!onCampus(x, y)) {
+    let g = null, gd = 1e18; for (const q of basePlaces) if (q.cat === 'gate') { const d = Math.hypot(q.x - x, q.y - y); if (d < gd) { gd = d; g = q; } }
+    name = 'Outside IIT campus';
+    if (g) bits.push(fmtM(gd / S) + ' ' + dirTo([g.x, g.y], [x, y]) + ' of ' + disp(g));
+  } else {
+    const b = inBuilding(x, y);
+    if (b) { name = 'In ' + disp(b); nearP = b; }
+    else {
+      const p = nearestPlace(x, y), d = Math.hypot(p.x - x, p.y - y) / S;
+      name = (d < 15 ? 'At ' : 'Near ') + disp(p);
+      if (d >= 15) bits.push(fmtM(d) + ' to the ' + dirTo([x, y], [p.x, p.y]));
+      const r = nearRoad(x, y); if (r) bits.push('on ' + r);
+    }
+  }
+  if (age > 30) bits.unshift('Last GPS fix ' + ago(age)); else if (accM > 40) bits.push('±' + fmtM(accM));
+  w.classList.toggle('old', age > 30);
+  nm.textContent = name; sub.textContent = bits.join(' · '); sub.hidden = !bits.length;
+  const kmh = spd == null || age > 12 ? null : spd * 3.6;
+  sp.textContent = kmh == null ? '–' : kmh < 0.8 ? '0' : kmh < 10 ? kmh.toFixed(1) : String(Math.round(kmh));
+  md.textContent = kmh == null ? '' : kmh < 0.8 ? 'still' : kmh < 7 ? 'walking' : kmh < 12 ? 'running' : kmh < 28 ? 'cycling' : 'in a vehicle';
+  w.setAttribute('aria-label', name + (bits.length ? ', ' + bits.join(', ') : '') + (kmh == null ? '' : ', ' + sp.textContent + ' kilometres per hour') + '. Tap to centre the map on you.');
+}
+if (canLocate) setInterval(updateWhere, 3000);
 $('#trailFit').addEventListener('click', () => {
   const pts = trail.map(p => [p[0], p[1]]).concat(me ? [[me.x, me.y]] : []); if (!pts.length) return;
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of pts) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
@@ -1104,7 +1206,7 @@ $('#trailFit').addEventListener('click', () => {
 });
 $('#trailClr').addEventListener('click', () => { trail = []; saveTrail(); updatePill(); redraw(); });
 setInterval(() => { if (trail.length) { pruneTrail(); saveTrail(); updatePill(); redraw(); } }, 15000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { updatePill(); redraw(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { updatePill(); updateWhere(); redraw(); } });
 updatePill();
 // installable app + offline copy when served as its own site
 if (!framed) {
@@ -1139,6 +1241,7 @@ getData().then(d => {
   const b = D.cb; cx = (b[0] + b[2]) / 2; cy = (b[1] + b[3]) / 2;
   resize(); fitCampus(0);
   sync();
+  if (canLocate) { startCompass(); startTracking(); updateWhere(); }
 }).catch(err => status('Could not load the map data (' + err.message + '). Reload to try again.'));
 }
 </script>
