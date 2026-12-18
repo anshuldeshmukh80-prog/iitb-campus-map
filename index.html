@@ -101,12 +101,22 @@ button{cursor:pointer}
 #wSpd{font-size:21px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 #wMode{color:var(--mute);font-size:12.5px;margin-left:2px}
 @media(max-width:759px){#res:not([hidden])~#where{display:none}}
+#aim{position:fixed;left:50%;top:50%;z-index:2;pointer-events:none;translate:-50% -100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#add[aria-pressed=true]{background:var(--acc);color:#fff}
+.types{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 2px}
+.types .chip{box-shadow:none;border:1.5px solid var(--line);height:36px;padding:0 12px}
+.evf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;margin-top:12px}
+.evf label{display:grid;gap:3px;font-size:13px;color:var(--mute);font-weight:600}
+.evf label:first-child{grid-column:1/-1}
+.evf input{width:100%;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--ink)}
+.evw{margin:10px 0 0;font-size:15px}.evw b{color:#0d9488;margin-right:7px}.evw.end b{color:var(--mute)}
+.note{margin:8px 0 0;font-size:14.5px}
 #attr{position:fixed;left:calc(env(safe-area-inset-left) + 8px);bottom:calc(var(--sh,0px) + env(safe-area-inset-bottom) + 6px);font-size:11px;color:var(--mute);z-index:2;background:color-mix(in srgb,var(--bg) 75%,transparent);padding:1px 6px;border-radius:6px;transition:bottom .2s}
 #attr a{color:inherit}
 #status{position:fixed;left:50%;top:50%;translate:-50% -50%;font-weight:600;color:var(--mute);z-index:1;text-align:center}
-#toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(var(--sh,0px) + env(safe-area-inset-bottom) + 70px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:9;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+#toast{z-index:11!important;position:fixed;left:50%;translate:-50% 0;bottom:calc(var(--sh,0px) + env(safe-area-inset-bottom) + 70px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:9;box-shadow:var(--shadow);max-width:90vw;text-align:center}
 #modal{position:fixed;inset:0;background:rgba(10,20,26,.45);display:grid;place-items:center;z-index:10;padding:16px}
-#mform{width:min(420px,100%);padding:20px}
+#mform{width:min(440px,100%);padding:20px;max-height:calc(100dvh - 32px);overflow:auto}
 #mform h3{margin:0 0 6px;font:800 19px/1.2 Overpass,system-ui,sans-serif}
 #mform p{margin:0 0 12px;color:var(--mute);font-size:14px}
 #minput{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--bg);outline:none}
@@ -126,6 +136,7 @@ button{cursor:pointer}
 </head>
 <body>
 <canvas id="map" aria-label="Map of the IIT Bombay campus"></canvas>
+<div id="aim" hidden><svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 42.5S3 27 3 16a14 14 0 0 1 28 0c0 11-14 26.5-14 26.5Z" fill="#d6127e" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16" r="5.5" fill="#fff"/></svg></div>
 <p id="status">Loading campus map…</p>
 
 <header id="top">
@@ -150,6 +161,7 @@ button{cursor:pointer}
 </header>
 
 <div id="ctrl">
+  <button type="button" id="add" aria-label="Add a place" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5Z"/><path d="M12 7v6M9 10h6"/></svg></button>
   <button type="button" id="loc" aria-label="Show my location" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   <button type="button" id="zin" aria-label="Zoom in"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" id="zout" aria-label="Zoom out"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
@@ -167,6 +179,7 @@ button{cursor:pointer}
     <h3 id="mtitle"></h3>
     <p id="mmsg"></p>
     <input id="minput" maxlength="40" autocomplete="off">
+    <div id="mextra"></div>
     <div class="mrow"><button type="button" class="btn" id="mcancel">Cancel</button><button class="btn pri" id="mok">Save</button></div>
   </form>
 </div>
@@ -192,14 +205,14 @@ const CM = {
   worship:['Place of worship','#9b6a2f','temple church mosque'], guest:['Guest house','#b4561f','guest house stay'],
   toilet:['Restroom','#5d7c8c','toilet washroom restroom bathroom loo'], water:['Drinking water','#1d8fc4','drinking water cooler'],
   road:['Road','#6b6b6b','road street'], water_body:['Lake','#1d8fc4','lake water'], other:['Place','#6b6b6b',''],
-  mine:['My spot','#d6127e','my spot saved'], pin:['Dropped pin','#d6127e',''], me:['Live GPS','#1e88e5','']
+  mine:['My spot','#d6127e','my spot saved'], event:['Event','#0d9488','event events fest show talk workshop concert competition'], pin:['Dropped pin','#d6127e',''], me:['Live GPS','#1e88e5','']
 };
-const CHIPS = [['mine','My places'],['hostel','Hostels'],['academic','Departments'],['food','Food'],['library','Libraries'],['gate','Gates'],['sports','Sports'],['shop','Shops & print'],['toilet','Restrooms'],['water','Water'],['transport','Bus & autos'],['medical','Medical']];
+const CHIPS = [['mine','My places'],['event','Events'],['hostel','Hostels'],['academic','Departments'],['food','Food'],['library','Libraries'],['gate','Gates'],['sports','Sports'],['shop','Shops & print'],['toilet','Restrooms'],['water','Water'],['transport','Bus & autos'],['medical','Medical']];
 const CHIPCATS = {shop:['shop','bank']};
 const LABEL = {
   'Nandan Nilekani Main Building':'Main Building','Viktor Menezes Convention Centre':'VMCC','Computer Science & Engineering Center (New)':'CSE (New)',
   'Center for Systems and Control Engineering (SysCon)':'SysCon','Advanced Centre for Research in Electronics':'ACRE','Centre of Studies in Resources Engineering':'CSRE',
-  'National Centre for Aerospace Innovation and Research':'NCAIR','Rahul Bajaj Technology Innovation Centre':'RBTIC','Desai Sethi School of Entrepreneurship':'DSSE',
+  'National Centre for Aerospace Innovation and Research':'NCAIR','Rahul Bajaj Technology Innovation Centre':'RBTIC','Desai Sethi School of Entrepreneurship':'DSSE','Lecture Hall':'Lecture Hall Complex',
   'Department of Metalurgical and Material Science Engineering':'Metallurgy','Department of Bio sciences and Bio engineering':'Biosciences','Department of Energy Sciences and Engineering':'Energy Sciences',
   'Department of Chemical Engineering and Chemistry':'Chemical Engg & Chemistry','Aerospace Engineering (Annex) + HSS':'Aero Annex + HSS',
   'Integrated Carbon Capture, Utilisation and Storage Field Laboratory Facility':'Carbon Capture Lab','Structural Evaluation & Material Testing Lab':'Structures Lab',
@@ -225,7 +238,7 @@ let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, k = 0.2, kMin = 0.02, kMax = 4;
 let places = [], basePlaces = [], bldPlace = [], bldBox = [], paths = {}, roadLabels = [];
 let sel = null, route = null, catOn = null, me = null, dir = null, activeField = null, labelHits = [];
 let heading = null, follow = false, tracking = false, trail = [];
-let need = false;
+let need = false, adding = false, fileEvents = [], DAYS = [];
 const LS = 'iitbmap.v1';
 let store = {};
 try { store = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { store = {}; }
@@ -292,8 +305,14 @@ function nearName(x, y) {
 }
 function rebuildMine() {
   const mine = [];
-  for (const [key, e] of Object.entries(store)) if (e && e.pin && e.pin.name) mine.push({ id: key, name: e.pin.name, cat: 'mine', x: e.pin.x, y: e.pin.y, bld: -1, alias: '', ctx: nearName(e.pin.x, e.pin.y), rank: 7, custom: true });
-  places = basePlaces.concat(mine);
+  for (const [key, e] of Object.entries(store)) {
+    const pin = e && e.pin; if (!pin || !pin.name) continue;
+    const cat = CM[pin.cat] ? pin.cat : 'mine';
+    if (cat === 'event') { const ev = evPlace(key, pin, true); if (ev) mine.push(ev); }
+    else mine.push({ id: key, name: pin.name, cat, x: pin.x, y: pin.y, bld: -1, alias: '', ctx: nearName(pin.x, pin.y), rank: 7, custom: true });
+  }
+  const evs = fileEvents.map((e, i) => evPlace('ev:' + (e.id || i), e, false)).filter(Boolean);
+  places = basePlaces.concat(evs, mine);
   places.forEach(p => p._hay = null);
   if (sel && sel.custom) sel = places.find(p => p.id === sel.id) || null;
 }
@@ -307,7 +326,7 @@ const pending = {};
 function push(key) {
   if (!remote) return;
   const e = store[key];
-  const doc = { k: key, nicks: (e.nicks || []).slice(), pin: e.pin ? { name: e.pin.name, x: e.pin.x, y: e.pin.y } : null, t: e.t || Date.now() };
+  const doc = { k: key, nicks: (e.nicks || []).slice(), pin: e.pin ? { ...e.pin } : null, t: e.t || Date.now() };
   pending[key] = (pending[key] || Promise.resolve()).then(() => remote.db.doc('data/users/' + remote.uid + '/' + key).set(doc)).catch(() => {});
 }
 async function sync() {
@@ -322,7 +341,7 @@ async function sync() {
       const v = d.data(); if (!v || !v.k) continue;
       rt[v.k] = v.t || 0;
       const l = store[v.k];
-      if (!l || (v.t || 0) > (l.t || 0)) store[v.k] = { nicks: (v.nicks || []).slice(), pin: v.pin ? { name: v.pin.name, x: v.pin.x, y: v.pin.y } : null, t: v.t || 0 };
+      if (!l || (v.t || 0) > (l.t || 0)) store[v.k] = { nicks: (v.nicks || []).slice(), pin: v.pin ? { ...v.pin } : null, t: v.t || 0 };
     }
     remote = { db, uid };
     try { localStorage.setItem(LS, JSON.stringify(store)); } catch (err) {}
@@ -360,7 +379,7 @@ function search(qs) {
   const qc = q.replace(/ /g, ''), qw = q.split(' ');
   const out = [];
   for (const p of places) { const [s, via] = score(p, q, qc, qw); if (s > 0) out.push({ p, s, via }); }
-  out.sort((a, b) => b.s - a.s || a.p.name.length - b.p.name.length);
+  out.sort((a, b) => b.s - a.s || a.p.name.length - b.p.name.length || (a.p.ev && b.p.ev ? a.p.ev.t.st - b.p.ev.t.st : 0));
   return out.slice(0, 40);
 }
 
@@ -578,8 +597,9 @@ function draw() {
   }
   for (let c = 0; c < 5; c++) { fill(paths.b[c], P.b[c]); if (mpp < 1.6) stroke(paths.b[c], P.bS[c], px); }
   // category / selection highlight on buildings
-  const catSet = catOn ? new Set(CHIPCATS[catOn] || [catOn]) : null;
-  if (catSet) { const hp = new Path2D(); places.forEach(p => { if (p.bld >= 0 && catSet.has(p.cat)) for (let j = 1; j < D.bld[p.bld].length; j++) ring(hp, D.bld[p.bld][j]); }); fill(hp, P.hi); stroke(hp, P.route, 1.2 * px); }
+  const evs = catOn ? evFor(catOn) : null;
+  const catSet = catOn && !evs ? new Set(CHIPCATS[catOn] || [catOn]) : null;
+  if (catSet || evs) { const hp = new Path2D(), seen = new Set(); for (const p of evs || places) if (p.bld >= 0 && (evs || catSet.has(p.cat)) && !seen.has(p.bld)) { seen.add(p.bld); for (let j = 1; j < D.bld[p.bld].length; j++) ring(hp, D.bld[p.bld][j]); } fill(hp, P.hi); stroke(hp, P.route, 1.2 * px); }
   if (sel && sel.bld >= 0) { const hp = new Path2D(); for (let j = 1; j < D.bld[sel.bld].length; j++) ring(hp, D.bld[sel.bld][j]); fill(hp, P.sel); stroke(hp, P.route, 2 * px); }
   drawTrail(P, px);
   if (route) {
@@ -591,13 +611,14 @@ function draw() {
   // ---- screen space
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (mpp < 1.25) roadText(P);
-  labels(P, mpp, catSet);
+  labels(P, mpp, catSet, evs);
   if (route) {
     const [ax, ay] = toScreen(route.A.x, route.A.y);
     ctx.beginPath(); ctx.arc(ax, ay, 8, 0, 7); ctx.fillStyle = P.routeS; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = P.ink; ctx.stroke();
     const [bx, by] = toScreen(route.B.x, route.B.y); pinShape(bx, by, P.route, P);
-  } else if (sel) { const [x, y] = toScreen(sel.x, sel.y); pinShape(x, y, sel.cat === 'mine' || sel.cat === 'pin' ? P.route : P.ink, P); }
+  } else if (sel) { const [x, y] = toScreen(sel.x, sel.y); pinShape(x, y, sel.custom || sel.cat === 'pin' || sel.cat === 'event' ? P.route : P.ink, P); }
   drawMe(P);
+  if (adding) { const el = $('#addCtx'); if (el) el.textContent = 'Drag the map to put the pin on the spot' + (nearName(cx, cy) ? ' · ' + nearName(cx, cy) : ''); }
 }
 function roadText(P) {
   const font = 'italic 600 11px Overpass,system-ui,sans-serif';
@@ -613,19 +634,26 @@ function roadText(P) {
     ctx.restore();
   }
 }
-function labels(P, mpp, catSet) {
+function labels(P, mpp, catSet, evs) {
   labelHits = [];
   const thr = mpp > 4 ? 7 : mpp > 2.6 ? 6 : mpp > 1.6 ? 5 : mpp > 0.9 ? 4 : mpp > 0.5 ? 2 : 0;
   const cand = [];
   for (const p of places) {
     if (p.cat === 'road') continue;
-    const must = p === sel || p.custom || (route && (p === route.A || p === route.B));
+    const pick = p === sel || (route && (p === route.A || p === route.B));
+    if (p.cat === 'event' && !pick) continue;
     const inCat = catSet && catSet.has(p.cat);
+    const must = pick || p.custom;
     const nk = nicksOf(p).length > 0;
     if (!must && !inCat && !nk) { if (p.rank < thr) continue; if ((p.cat === 'toilet' || p.cat === 'water') && mpp > 0.32) continue; }
     const [sx, sy] = toScreen(p.x, p.y);
     if (sx < -100 || sx > W + 100 || sy < -40 || sy > H + 40) continue;
     cand.push({ p, sx, sy, must, inCat, nk, pr: p.rank + (inCat ? 50 : 0) + (nk ? 60 : 0) + (must ? 1000 : 0) + (p.bld >= 0 ? 0.5 : 0) });
+  }
+  if (evs) for (const g of evGroups(evs)) {
+    const [sx, sy] = toScreen(g.x, g.y);
+    if (sx < -100 || sx > W + 100 || sy < -40 || sy > H + 40) continue;
+    cand.push({ p: g, sx, sy, must: false, inCat: true, nk: false, pr: 900 + g.grp.length - (g.dim ? 50 : 0) });
   }
   cand.sort((a, b) => b.pr - a.pr);
   const boxes = [], todo = [];
@@ -637,7 +665,7 @@ function labels(P, mpp, catSet) {
     const font = (p.cat === 'hostel' ? '800 ' : '600 ') + (big ? 13 : 11.5) + 'px Overpass,system-ui,sans-serif';
     const fs = big ? 13 : 11.5, lh = fs + 2;
     const lines = wrap(shortName(p, mpp), p.bld >= 0 ? 15 : 22);
-    const nks = nicksOf(p), nkLine = nks.length ? '“' + nks[0] + '”' : '';
+    const nks = p.grp ? [] : nicksOf(p), nkLine = p.grp ? grpLine(p) : nks.length ? '“' + nks[0] + '”' : '';
     const nkFont = '600 11px Overpass,system-ui,sans-serif';
     let w = 0; for (const l of lines) w = Math.max(w, measure(l, font)); if (nkLine) w = Math.max(w, measure(nkLine, nkFont));
     const h = lines.length * lh + (nkLine ? 13 : 0);
@@ -659,18 +687,19 @@ function labels(P, mpp, catSet) {
     ctx.font = font; ctx.lineWidth = 3.2; ctx.lineJoin = 'round'; ctx.strokeStyle = P.halo;
     ctx.fillStyle = p.cat === 'hostel' ? P.hostel : p.cat === 'water_body' ? P.water_t : P.ink;
     lines.forEach((l, i) => { ctx.strokeText(l, tx, by + i * lh); ctx.fillText(l, tx, by + i * lh); });
-    if (nkLine) { ctx.font = nkFont; ctx.fillStyle = P.route; const yy = by + lines.length * lh; ctx.strokeText(nkLine, tx, yy); ctx.fillText(nkLine, tx, yy); }
+    if (nkLine) { ctx.font = nkFont; ctx.fillStyle = p.grp ? (p.dim ? P.mute : CM.event[1]) : P.route; const yy = by + lines.length * lh; ctx.strokeText(nkLine, tx, yy); ctx.fillText(nkLine, tx, yy); }
   }
 }
 function drawDot(x, y, p, P) {
   const r = p.custom ? 6 : 5;
   ctx.beginPath(); ctx.arc(x, y, r + 1.8, 0, 7); ctx.fillStyle = P.routeS === '#ffffff' ? '#fff' : P.land; ctx.fill();
-  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = catColor(p.cat, P); ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = p.dim ? P.mute : catColor(p.cat, P); ctx.fill();
 }
 
 // ---------- hit testing
 function pip(x, y, r) { let inside = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) { const xi = r[i], yi = r[i + 1], xj = r[j], yj = r[j + 1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; } return inside; }
 function tapAt(sx, sy) {
+  if (adding) { const [wx, wy] = toWorld(sx, sy); animateTo(wx, wy, k, 250); return; }
   if (route) return;
   for (let i = labelHits.length - 1; i >= 0; i--) { const b = labelHits[i].box; if (sx >= b[0] - 4 && sx <= b[2] + 4 && sy >= b[1] - 4 && sy <= b[3] + 4) return select(labelHits[i].p, false); }
   const [wx, wy] = toWorld(sx, sy);
@@ -686,6 +715,7 @@ function tapAt(sx, sy) {
   closeSheet();
 }
 function dropPin(sx, sy) {
+  if (adding) return;
   const [x, y] = toWorld(sx, sy);
   select({ id: 'tmp', name: 'Dropped pin', cat: 'pin', x, y, bld: -1, alias: '', ctx: nearName(x, y), rank: 9, temp: true }, false);
   if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) {}
@@ -771,23 +801,23 @@ cv.addEventListener('contextmenu', e => { e.preventDefault(); if (e.pointerType 
 // ---------- UI: search results
 const q = $('#q'), res = $('#res');
 function hideRes() { res.hidden = true; }
-function rowHTML(p, via) {
+function rowHTML(p, via, sub0) {
   const c = CM[p.cat] || CM.other, nks = nicksOf(p);
   const P = isDark() ? PAL.dark : PAL.light;
-  const sub = [c[0], p.ctx].filter(Boolean).join(' · ');
+  const sub = sub0 || [c[0], p.ctx].filter(Boolean).join(' · ');
   let extra = '';
   if (nks.length) extra = ' · <span class="nk">“' + esc(nks.join('”, “')) + '”</span>';
-  else if (via && via !== norm(p.name) && !c[2].includes(via)) { const al = (p.alias || '').split(',').map(s => s.trim()).find(a => norm(a) === via); if (al) extra = ' · aka ' + esc(al); }
-  const ab = p.cat === 'hostel' ? (p.name.match(/\d+/) || [''])[0] : '';
+  else if (via && !norm(p.name).includes(via) && !c[2].includes(via)) { const al = (p.alias || '').split(',').map(s => s.trim()).find(a => norm(a) === via); if (al) extra = ' · aka ' + esc(al); }
+  const ab = p.cat === 'hostel' ? (p.name.match(/\d+/) || [''])[0] : p.ev ? (p.ev.day != null ? 'D' + p.ev.day : String(p.ev.t.st.getDate())) : '';
   return '<button type="button" class="ri" data-id="' + esc(p.id) + '"><span class="cd" style="--c:' + catColor(p.cat, P) + '">' + esc(ab) + '</span><span><b>' + esc(p.name) + '</b><small>' + esc(sub) + extra + '</small></span></button>';
 }
 let lastList = [];
 function showList(list, head, empty) {
   lastList = list;
-  res.innerHTML = (head ? '<div class="rh">' + head + '</div>' : '') + (list.length ? list.map(r => rowHTML(r.p, r.via)).join('') : '<p class="hint">' + empty + '</p>');
+  res.innerHTML = (head ? '<div class="rh">' + head + '</div>' : '') + (list.length ? list.map(r => r.h != null ? '<div class="rh">' + r.h + '</div>' : rowHTML(r.p, r.via, r.sub)).join('') : '<p class="hint">' + empty + '</p>');
   res.hidden = false; res.scrollTop = 0;
 }
-const HINT = 'Try <b>H12</b>, <b>MB</b>, <b>VMCC</b>, <b>canteen</b>, <b>print</b>, <b>library</b> or a nickname you added. Long-press the map to drop a pin.';
+const HINT = 'Try <b>H12</b>, <b>MB</b>, <b>VMCC</b>, <b>canteen</b>, <b>print</b>, an event name, or a nickname you added. Use the <b>pin +</b> button to add a place.';
 function runSearch(v, field) {
   const vv = v.trim();
   if (!vv) {
@@ -803,12 +833,12 @@ function runSearch(v, field) {
 const meP = () => ({ id: 'me', name: 'My location', cat: 'me', x: me.x, y: me.y, bld: -1, alias: '', ctx: '', rank: 9, temp: true });
 q.addEventListener('input', () => { $('#clr').hidden = !q.value; setCat(null, true); runSearch(q.value); });
 q.addEventListener('focus', () => { if (!catOn) runSearch(q.value); });
-$('#bar').addEventListener('submit', e => { e.preventDefault(); if (lastList[0]) select(lastList[0].p); });
+$('#bar').addEventListener('submit', e => { e.preventDefault(); const r = lastList.find(r => r.p); if (r) select(r.p); });
 $('#clr').addEventListener('click', () => { q.value = ''; $('#clr').hidden = true; q.focus(); runSearch(''); });
 res.addEventListener('click', e => {
   const b = e.target.closest('.ri'); if (!b) return;
   const id = b.dataset.id;
-  const p = id === 'me' ? meP() : (lastList.find(r => r.p.id === id) || {}).p;
+  const p = id === 'me' ? meP() : (lastList.find(r => r.p && r.p.id === id) || {}).p;
   if (!p) return;
   if (activeField && dir) { setDirField(activeField, p); return; }
   hideRes(); q.blur(); select(p);
@@ -817,19 +847,23 @@ res.addEventListener('click', e => {
 // ---------- category chips
 function renderChips() {
   const P = isDark() ? PAL.dark : PAL.light;
-  $('#chips').innerHTML = CHIPS.map(([c, l]) => '<button type="button" class="chip" data-c="' + c + '" aria-pressed="' + (catOn === c) + '"><i style="--c:' + catColor(c, P) + '"></i>' + l + '</button>').join('');
+  $('#chips').innerHTML = chipList().map(([c, l]) => '<button type="button" class="chip" data-c="' + c + '" aria-pressed="' + (catOn === c) + '"><i style="--c:' + catColor(dayN(c) != null ? 'event' : c, P) + '"></i>' + l + '</button>').join('');
 }
 function setCat(c, quiet) {
   catOn = c; renderChips(); redraw();
   if (!c || quiet) return;
   if (c === 'mine') {
     const mine = places.filter(p => p.custom || nicksOf(p).length);
-    showList(mine.map(p => ({ p })), 'My places · ' + (remote ? 'synced to your Claude account' : 'saved on this device'), 'Nothing saved yet. Tap any place and choose <b>Add nickname</b>, or long-press the map to save your own spot.');
+    showList(mine.map(p => ({ p })), 'My places · ' + (remote ? 'synced to your Claude account' : 'saved on this device'), 'Nothing saved yet. Use the <b>pin +</b> button to add a place, or tap any place and choose <b>Add nickname</b>.');
     return;
   }
+  if (dayN(c) != null) return showDay(c);
   const cs = CHIPCATS[c] || [c];
-  const list = places.filter(p => cs.includes(p.cat)).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-  showList(list.map(p => ({ p })), list.length + ' ' + CHIPS.find(x => x[0] === c)[1].toLowerCase(), 'None mapped yet.');
+  const list = c === 'event'
+    ? places.filter(p => p.cat === 'event' && p.rank > 1).sort((a, b) => a.ev.t.st - b.ev.t.st)
+    : places.filter(p => cs.includes(p.cat)).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  if (c === 'event') showList(list.map(p => ({ p })), list.length ? list.length + ' upcoming' : '', 'No upcoming events yet. Tap a venue and choose <b>+ Event here</b> to add one.');
+  else showList(list.map(p => ({ p })), list.length + ' ' + chipList().find(x => x[0] === c)[1].toLowerCase(), 'None mapped yet.');
   if (list.length) {
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of list) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
     if (W >= 760) fitBox(x0, y0, x1, y1, 1.4);
@@ -846,25 +880,36 @@ const sheet = $('#sheet');
 const setSh = () => document.documentElement.style.setProperty('--sh', (sheet.hidden || W >= 760 ? 0 : Math.ceil(sheet.getBoundingClientRect().height)) + 'px');
 const ro = new ResizeObserver(setSh);
 ro.observe(sheet, { box: 'border-box' });
-function closeSheet() { sel = null; sheet.hidden = true; document.documentElement.style.setProperty('--sh', '0px'); redraw(); }
+function closeSheet() { if (adding) endAdd(); sel = null; sheet.hidden = true; document.documentElement.style.setProperty('--sh', '0px'); redraw(); }
 function select(p, fly = true) {
+  if (p.grp) { if (p.grp.length > 1) return showGroup(p); p = p.grp[0]; }
   if (dir && !route && activeField) { setDirField(activeField, p); return; }
   if (dir) closeDir(true);
+  if (adding) endAdd();
   sel = p; hideRes(); renderPlace(); redraw();
   if (fly) requestAnimationFrame(() => flyTo(p, p.bld >= 0 ? 0.9 : 1.3));
 }
 function renderPlace() {
   const p = sel; if (!p) return;
-  const c = CM[p.cat] || CM.other, nks = nicksOf(p);
-  const al = (p.alias || '').split(',').map(s => s.trim()).filter(Boolean);
-  let h = '<div class="sh"><div><h2>' + esc(p.name) + '</h2><p class="sub">' + esc([p.cat === 'pin' ? '' : c[0], p.ctx].filter(Boolean).join(' · ')) + '</p></div><button type="button" class="ib" data-a="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>';
-  if (!p.temp && !p.custom) {
+  const c = CM[p.cat] || CM.other, nks = nicksOf(p), ev = p.cat === 'event' && p.ev;
+  const al = ev ? [] : (p.alias || '').split(',').map(s => s.trim()).filter(Boolean);
+  const sub = ev ? ['Event', ev.org, p.custom ? 'added by you' : ''] : [p.cat === 'pin' ? '' : c[0], p.custom ? 'added by you' : '', p.ctx];
+  let h = '<div class="sh"><div><h2>' + esc(p.name) + '</h2><p class="sub">' + esc(sub.filter(Boolean).join(' · ')) + '</p></div><button type="button" class="ib" data-a="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>';
+  if (ev) {
+    const t = ev.t, rel = evRel(t);
+    h += '<p class="evw' + (rel === 'Ended' ? ' end' : '') + '"><b>' + esc(rel) + '</b>' + esc(t.hasT ? 'Starts ' + fT(t.st) + (t.hasEnd ? ' · ends ' + fT(t.en) : ' · onwards') : 'All day') + '</p>';
+    h += '<p class="sub">' + esc([fD(t.st), ev.day != null ? 'Day ' + ev.day : '', ev.venue ? 'at ' + ev.venue : nearName(p.x, p.y)].filter(Boolean).join(' · ')) + '</p>';
+    if (ev.note) h += '<p class="note">' + esc(ev.note) + '</p>';
+  }
+  if (!p.temp && !p.custom && !ev) {
     h += '<div class="nicks">' + nks.map((n, i) => '<span class="nick">“' + esc(n) + '”<button type="button" data-a="rmnick" data-i="' + i + '" aria-label="Remove nickname ' + esc(n) + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>').join('') + '<button type="button" class="addnk" data-a="nick">+ Add nickname</button></div>';
   }
   if (al.length) h += '<p class="aka">Also known as ' + esc(al.join(', ')) + '</p>';
   h += '<div class="acts"><button type="button" class="btn pri" data-a="to"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4ZM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5Z"/></svg>Directions</button><button type="button" class="btn" data-a="from">Start here</button>';
-  if (p.temp) h += '<button type="button" class="btn" data-a="savepin">Save as my spot</button>';
-  if (p.custom) h += '<button type="button" class="btn" data-a="rename">Rename</button><button type="button" class="btn danger" data-a="delpin">Delete</button>';
+  if (ev && ev.vid) h += '<button type="button" class="btn" data-a="venue">Venue</button>';
+  if (p.temp) h += '<button type="button" class="btn" data-a="savepin">Save this spot</button>';
+  else if (!p.custom && !ev && p.id !== 'me') h += '<button type="button" class="btn" data-a="addev">+ Event here</button>';
+  if (p.custom) h += '<button type="button" class="btn" data-a="edit">Edit</button><button type="button" class="btn danger" data-a="delpin">Delete</button>';
   h += '</div>';
   sheet.innerHTML = h; sheet.hidden = false; sheet.scrollTop = 0; requestAnimationFrame(setSh);
 }
@@ -874,6 +919,8 @@ sheet.addEventListener('click', e => {
   if (a === 'close') { if (route) closeDir(); else closeSheet(); return; }
   if (a === 'tog') { route.open = !route.open; renderRoute(); return; }
   if (a === 'step') { const s = route.steps[+b.dataset.i]; animateTo(s.at[0], s.at[1], Math.max(k, 2)); return; }
+  if (a === 'addcancel') { closeSheet(); return; }
+  if (a === 'addok') { inertia = null; anim = null; const x = cx, y = cy; closeSheet(); openAddForm({ x, y }); return; }
   if (!p) return;
   if (a === 'to') openDir(me && p.id !== 'me' ? meP() : null, p);
   else if (a === 'from') openDir(p, null);
@@ -884,18 +931,17 @@ sheet.addEventListener('click', e => {
     p._hay = null; save(p.id); renderPlace(); redraw(); toast('Nickname saved');
   });
   else if (a === 'rmnick') { const e2 = store[p.id]; if (e2 && e2.nicks) { e2.nicks.splice(+b.dataset.i, 1); p._hay = null; save(p.id); renderPlace(); redraw(); } }
-  else if (a === 'savepin') openModal({ title: 'Save this spot', msg: p.ctx || 'Give it a name you will remember.', input: true, placeholder: 'e.g. Room 105, my lab, cycle stand', ok: 'Save' }, v => {
-    const key = 'p' + Date.now().toString(36);
-    store[key] = { nicks: [], pin: { name: v.slice(0, 40), x: Math.round(p.x), y: Math.round(p.y) } };
-    save(key); rebuildMine(); select(places.find(x => x.id === key), false); toast('Saved to My places');
-  });
-  else if (a === 'rename') openModal({ title: 'Rename spot', input: true, value: p.name, ok: 'Save' }, v => { store[p.id].pin.name = v.slice(0, 40); save(p.id); rebuildMine(); renderPlace(); redraw(); });
-  else if (a === 'delpin') openModal({ title: 'Delete “' + p.name + '”?', msg: 'It will be removed from My places.', input: false, ok: 'Delete', danger: true }, () => { store[p.id].pin = null; save(p.id); rebuildMine(); closeSheet(); toast('Spot deleted'); });
+  else if (a === 'savepin') openAddForm({ x: p.x, y: p.y });
+  else if (a === 'addev') openAddForm({ x: p.x, y: p.y, cat: 'event', v: p.id, title: 'Add an event at ' + (LABEL[p.name] || p.name) });
+  else if (a === 'venue') { const v = basePlaces.find(q => q.id === p.ev.vid); if (v) select(v); }
+  else if (a === 'edit') { const pin = store[p.id].pin; openAddForm({ key: p.id, title: 'Edit', ...pin, cat: pin.cat || 'mine' }); }
+  else if (a === 'delpin') openModal({ title: 'Delete “' + p.name + '”?', msg: 'It will be removed from My places.', input: false, ok: 'Delete', danger: true }, () => { store[p.id].pin = null; save(p.id); rebuildMine(); closeSheet(); toast('Deleted'); });
 });
 
 // ---------- modal
-let modalCb = null;
+let modalCb = null, modalCheck = null;
 function openModal(o, cb) {
+  $('#mextra').innerHTML = o.extra || ''; modalCheck = o.check || null; $('#minput').maxLength = o.max || 40;
   $('#mtitle').textContent = o.title; $('#mmsg').textContent = o.msg || ''; $('#mmsg').hidden = !o.msg;
   const i = $('#minput'); i.hidden = !o.input; i.value = o.value || ''; i.placeholder = o.placeholder || '';
   const ok = $('#mok'); ok.textContent = o.ok || 'Save'; ok.style.background = o.danger ? '#c62828' : ''; ok.style.borderColor = o.danger ? '#c62828' : '';
@@ -906,6 +952,7 @@ $('#mform').addEventListener('submit', e => {
   e.preventDefault();
   const i = $('#minput'), v = i.value.trim();
   if (!i.hidden && !v) { i.focus(); return; }
+  const bad = modalCheck && modalCheck(); if (bad) { toast(bad); return; }
   $('#modal').hidden = true; const cb = modalCb; modalCb = null; if (cb) cb(v);
 });
 $('#mcancel').addEventListener('click', () => { $('#modal').hidden = true; modalCb = null; });
@@ -914,6 +961,7 @@ $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') { $('#
 // ---------- directions
 const fromI = $('#from'), toI = $('#to');
 function openDir(from, to) {
+  if (adding) endAdd();
   dir = { from, to }; route = null;
   $('#bar').hidden = true; $('#chips').hidden = true; $('#dir').hidden = false; setCat(null, true);
   fromI.value = from ? from.name : ''; toI.value = to ? to.name : '';
@@ -972,9 +1020,11 @@ const zoomBy = f => animateTo(cx, cy, k * f, 220);
 $('#zin').addEventListener('click', () => zoomBy(2));
 $('#zout').addEventListener('click', () => zoomBy(0.5));
 $('#fit').addEventListener('click', () => fitCampus());
+$('#add').addEventListener('click', () => adding ? closeSheet() : startAdd());
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('#modal').hidden) { $('#modal').hidden = true; modalCb = null; }
+  else if (adding) closeSheet();
   else if (!res.hidden) hideRes();
   else if (dir) closeDir();
   else if (sel) closeSheet();
@@ -1133,7 +1183,7 @@ function nearestPlace(x, y) {
   // closest named place, leaning slightly towards well-known ones; sticks with the last answer unless another is clearly closer
   const eff = q => Math.hypot(q.x - x, q.y - y) / S - Math.min(q.rank, 6) * 3;
   let best = null, bd = 1e18;
-  for (const q of places) { if (q.rank < 1 || q.cat === 'road' || q.cat === 'water_body') continue; const d = eff(q); if (d < bd) { bd = d; best = q; } }
+  for (const q of places) { if (q.rank < 1 || q.cat === 'road' || q.cat === 'water_body' || q.cat === 'event') continue; const d = eff(q); if (d < bd) { bd = d; best = q; } }
   if (nearP && nearP !== best && places.includes(nearP) && eff(nearP) < bd + 6) best = nearP;
   return nearP = best;
 }
@@ -1206,7 +1256,7 @@ $('#trailFit').addEventListener('click', () => {
 });
 $('#trailClr').addEventListener('click', () => { trail = []; saveTrail(); updatePill(); redraw(); });
 setInterval(() => { if (trail.length) { pruneTrail(); saveTrail(); updatePill(); redraw(); } }, 15000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { updatePill(); updateWhere(); redraw(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { rebuildMine(); refreshUI(); updatePill(); updateWhere(); redraw(); } });
 updatePill();
 // installable app + offline copy when served as its own site
 if (!framed) {
@@ -1228,6 +1278,149 @@ else if (!(matchMedia('(display-mode: standalone)').matches || navigator.standal
   addEventListener('appinstalled', hideInst);
 }
 
+// ---------- adding a place: a pin fixed in the middle, you move the map under it
+function startAdd() {
+  if (dir) closeDir();
+  closeSheet(); hideRes(); setCat(null, true);
+  adding = true; follow = false; updateLocBtn();
+  $('#aim').hidden = false; $('#add').setAttribute('aria-pressed', 'true');
+  sheet.innerHTML = '<div class="sh"><div><h2>Add a place</h2><p class="sub" id="addCtx">Drag the map to put the pin on the spot</p></div><button type="button" class="ib" data-a="addcancel" aria-label="Cancel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="acts"><button type="button" class="btn pri" data-a="addok">Use this spot</button><button type="button" class="btn" data-a="addcancel">Cancel</button></div>';
+  sheet.hidden = false; requestAnimationFrame(setSh);
+  const vb = D.vb, mine = me && me.x > vb[0] && me.x < vb[2] && me.y > vb[1] && me.y < vb[3];
+  animateTo(mine ? me.x : cx, mine ? me.y : cy, Math.max(k, mine ? 2.2 : 1.4));
+}
+function endAdd() { adding = false; $('#aim').hidden = true; $('#add').setAttribute('aria-pressed', 'false'); }
+const ADDT = [['mine', 'My spot'], ['event', 'Event'], ['food', 'Food'], ['shop', 'Shop'], ['academic', 'Department'], ['hostel', 'Hostel'], ['sports', 'Sports'], ['toilet', 'Restroom'], ['water', 'Water'], ['transport', 'Bus & autos'], ['medical', 'Medical'], ['other', 'Other']];
+const typeSel = () => { const b = $('#mextra .chip[aria-pressed="true"]'); return b ? b.dataset.t : 'mine'; };
+function openAddForm(o) {
+  const P = isDark() ? PAL.dark : PAL.light, cat = o.cat || 'mine';
+  const [d0, t0] = String(o.when || '').split('T');
+  const extra = '<div class="types" role="group" aria-label="Type">' + ADDT.map(([c, l]) => '<button type="button" class="chip" data-t="' + c + '" aria-pressed="' + (c === cat) + '"><i style="--c:' + catColor(c, P) + '"></i>' + l + '</button>').join('') + '</div>'
+    + '<div class="evf"' + (cat === 'event' ? '' : ' hidden') + '><label>Date<input type="date" id="evD" value="' + esc(d0 || '') + '"></label><label>Starts<input type="time" id="evS" value="' + esc(t0 || '') + '"></label><label>Ends<input type="time" id="evE" value="' + esc(/^\d\d?:\d\d$/.test(o.end || '') ? o.end : '') + '"></label></div>';
+  openModal({ title: o.title || 'Add a place', msg: o.key ? '' : (nearName(o.x, o.y) || 'Give it a name you will remember.'), input: true, value: o.name || '', placeholder: 'Name, e.g. Maggi stall, Room 105, Robowars', ok: o.key ? 'Save' : 'Add', max: 60, extra,
+    check: () => typeSel() === 'event' && !$('#evD').value ? 'Pick the date of the event' : '' }, v => {
+    const t = typeSel(), key = o.key || 'p' + Date.now().toString(36);
+    const pin = { name: v.slice(0, 60), x: Math.round(o.x), y: Math.round(o.y) };
+    if (t !== 'mine') pin.cat = t;
+    if (t === 'event') { pin.when = $('#evD').value + ($('#evS').value ? 'T' + $('#evS').value : ''); if ($('#evE').value) pin.end = $('#evE').value; if (o.v) pin.v = o.v; }
+    (store[key] || (store[key] = { nicks: [] })).pin = pin;
+    save(key); rebuildMine(); select(places.find(x => x.id === key));
+    toast(o.key ? 'Saved' : t === 'event' ? 'Event added' : 'Added to My places');
+  });
+}
+$('#mextra').addEventListener('click', e => {
+  const b = e.target.closest('.chip[data-t]'); if (!b) return;
+  for (const x of $('#mextra').querySelectorAll('.chip')) x.setAttribute('aria-pressed', String(x === b));
+  $('#mextra .evf').hidden = b.dataset.t !== 'event';
+});
+
+// ---------- events: from events.json (shared) and the ones you add yourself
+async function loadEvents() {
+  try {
+    const r = await fetch('events.json', { cache: 'no-cache' });
+    if (r.ok) {
+      const a = await r.json(), list = Array.isArray(a) ? a : a && Array.isArray(a.events) ? a.events : null;
+      if (list) { fileEvents = list; DAYS = (a.days || []).filter(d => d && /^\d{4}-\d\d-\d\d$/.test(d.date) && Number.isInteger(d.n)); evSrc = a.source || ''; }
+    }
+  } catch (e) {}
+  rebuildMine(); refreshUI(); redraw();
+}
+function pd(s, base) {
+  // local dates: "2026-12-20", "2026-12-20T18:00", or "21:00" on the start day
+  s = String(s || '').trim();
+  const m = /^(\d{4})-(\d\d)-(\d\d)(?:[T ](\d\d?):(\d\d))?$/.exec(s);
+  if (m) return [new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)), m[4] != null];
+  const t = /^(\d\d?):(\d\d)$/.exec(s);
+  if (t && base) { const d = new Date(base); d.setHours(+t[1], +t[2], 0, 0); return [d, true]; }
+  return [null, false];
+}
+function evTime(e) {
+  const [st, hasT] = pd(e.when); if (!st) return null;
+  let [en, endT] = pd(e.end, st);
+  if (!en) { en = new Date(st); if (hasT) en.setHours(en.getHours() + 3); else en.setHours(23, 59, 0, 0); }
+  else if (!endT) en.setHours(23, 59, 0, 0);
+  if (en <= st) en.setDate(en.getDate() + 1);
+  return { st, en, hasT, hasEnd: !!e.end && !/23:59$/.test(e.end) }; // 23:59 means "till late"
+}
+const fD = d => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+const fT = d => d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+function whenLabel(t) {
+  let s = fD(t.st) + (t.hasT ? ', ' + fT(t.st) : '');
+  if (t.hasEnd && t.en.toDateString() !== t.st.toDateString() && t.en - t.st > 20 * 36e5) s += ' – ' + fD(t.en);
+  else if (t.hasEnd && t.hasT) s += ' – ' + fT(t.en);
+  return s;
+}
+function evRel(t) {
+  const now = new Date();
+  if (now > t.en) return 'Ended';
+  if (now >= t.st) return 'Happening now';
+  const n = Math.round((new Date(t.st.getFullYear(), t.st.getMonth(), t.st.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n < 7 ? 'In ' + n + ' days' : 'Coming up';
+}
+function evPlace(id, e, custom) {
+  const t = evTime(e); if (!t || !e.name) return null;
+  const vid = e.v || e.place;
+  const v = vid ? basePlaces.find(p => p.id === vid) || basePlaces.find(p => norm(p.name) === norm(vid) || norm(LABEL[p.name] || '') === norm(vid)) : null;
+  let x = e.x, y = e.y;
+  if (v) { x = v.x; y = v.y; }
+  else if (Array.isArray(e.at)) { const o = D.o; x = (e.at[1] - o[1]) * o[3] * o[4]; y = -(e.at[0] - o[0]) * o[2] * o[4]; }
+  if (typeof x !== 'number' || typeof y !== 'number') return null;
+  const venue = e.venue || (v ? LABEL[v.name] || v.name : '');
+  const ended = Date.now() > t.en;
+  const al = Array.isArray(e.alias) ? e.alias.join(',') : e.alias || '';
+  const day = Number.isInteger(e.day) ? e.day : (DAYS.find(d => d.date === ymd(t.st)) || {}).n;
+  return { id, name: String(e.name), cat: 'event', x, y, bld: v ? v.bld : -1, alias: [al, e.org].filter(Boolean).join(','),
+    ctx: (ended ? 'Ended · ' : '') + (day != null ? 'Day ' + day + ' · ' : '') + whenLabel(t) + (venue ? ' · at ' + venue : ''), rank: ended ? 1 : 6,
+    ev: { t, venue, vid: v ? v.id : null, vname: v ? LABEL[v.name] || v.name : '', org: e.org || '', note: e.note || '', day: day == null ? null : day }, custom };
+}
+
+// ---------- festival days: a chip per day lists that day's events by start time
+let evSrc = '';
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dayN = c => { const m = /^d(\d+)$/.exec(c || ''); return m && DAYS.some(d => d.n === +m[1]) ? +m[1] : null; };
+function chipList() {
+  const a = CHIPS.slice(), today = ymd(new Date());
+  a.splice(2, 0, ...DAYS.map(d => { const [y, m, dd] = d.date.split('-'); return ['d' + d.n, 'Day ' + d.n + ' · ' + (d.date === today ? 'Today' : new Date(+y, m - 1, +dd).toLocaleDateString('en-IN', { weekday: 'short' }))]; }));
+  return a;
+}
+function evFor(c) {
+  if (c === 'event') return places.filter(p => p.cat === 'event' && p.rank > 1);
+  const n = dayN(c); return n == null ? null : places.filter(p => p.cat === 'event' && p.ev.day === n);
+}
+const byStart = (a, b) => a.ev.t.st - b.ev.t.st || a.name.localeCompare(b.name);
+const evSub = p => { const t = p.ev.t, r = evRel(t); return (r === 'Happening now' ? 'On now · ' : r === 'Ended' ? 'Ended · ' : '') + (t.hasT ? fT(t.st) + (t.hasEnd ? ' – ' + fT(t.en) : ' onwards') : 'All day') + (p.ev.venue ? ' · ' + p.ev.venue : ''); };
+function evRows(list) {
+  const live = list.filter(p => p.rank > 1), done = list.filter(p => p.rank < 2), rows = live.map(p => ({ p, sub: evSub(p) }));
+  if (done.length && live.length) rows.push({ h: 'Already over' });
+  return rows.concat(done.map(p => ({ p, sub: evSub(p) })));
+}
+function showDay(c) {
+  const n = dayN(c), d = DAYS.find(x => x.n === n), list = evFor(c).sort(byStart);
+  const [y, m, dd] = d.date.split('-');
+  showList(evRows(list), esc('Day ' + n + ' · ' + fD(new Date(+y, m - 1, +dd)) + ' · ' + list.length + ' events') + (evSrc ? '<span>times approx.</span>' : ''), 'No events listed for this day.');
+  if (list.length) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of list) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); } fitBox(x0, y0, x1, y1, 1.4); }
+}
+function evGroups(evs) {
+  const m = new Map();
+  for (const p of evs) {
+    const key = p.ev.vid || Math.round(p.x) + ',' + Math.round(p.y);
+    let g = m.get(key); if (!g) m.set(key, g = { id: 'grp:' + key, cat: 'event', x: p.x, y: p.y, bld: -1, alias: '', ctx: '', rank: 8, grp: [], vs: new Set(), vname: p.ev.vname });
+    g.grp.push(p); g.vs.add(p.ev.venue);
+  }
+  for (const g of m.values()) { g.name = g.vs.size === 1 ? [...g.vs][0] || g.vname : g.vname || [...g.vs][0]; g.dim = g.grp.every(p => p.rank < 2); g.grp.sort(byStart); }
+  return [...m.values()];
+}
+function grpLine(g) {
+  if (g.grp.length === 1) { const p = g.grp[0], s = (p.ev.t.hasT ? fT(p.ev.t.st) + ' ' : '') + p.name; return s.length > 30 ? s.slice(0, 29) + '…' : s; }
+  const on = g.grp.filter(p => evRel(p.ev.t) === 'Happening now').length;
+  return g.grp.length + ' events' + (on ? ' · ' + on + ' on now' : '');
+}
+function showGroup(g) {
+  const n = dayN(catOn);
+  showList(evRows(g.grp), esc(g.name + ' · ' + g.grp.length + ' events' + (n != null ? ' on Day ' + n : catOn === 'event' ? ' coming up' : '')), '');
+  flyTo(g, 1.3);
+}
+
 function refreshUI() { renderChips(); if (sel) renderPlace(); if (catOn === 'mine') setCat('mine'); }
 new MutationObserver(() => { renderChips(); redraw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { renderChips(); redraw(); });
@@ -1240,7 +1433,7 @@ getData().then(d => {
   D = d; build(); status('');
   const b = D.cb; cx = (b[0] + b[2]) / 2; cy = (b[1] + b[3]) / 2;
   resize(); fitCampus(0);
-  sync();
+  sync(); loadEvents();
   if (canLocate) { startCompass(); startTracking(); updateWhere(); }
 }).catch(err => status('Could not load the map data (' + err.message + '). Reload to try again.'));
 }

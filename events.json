@@ -1,0 +1,184 @@
+{"name": "Techfest 2026","source": "Times read from the printed Techfest brochure; most are approximate to about half an hour.","days": [{"n": 0,"date": "2026-12-15"
+},{"n": 1,"date": "2026-12-16"
+},{"n": 2,"date": "2026-12-17"
+},{"n": 3,"date": "2026-12-18"
+}
+],"events": [{"id": "tf26-d0-0","name": "Opening Parade","when": "2026-12-15T16:30","venue": "Hostel 4 to Old SAC","org": "Techfest · Opening Ceremony","day": 0,"place": "w1524122287","note": "4:30 PM onwards, from Hostel 4 to Old SAC."
+},{"id": "tf26-d0-1","name": "Ramayana Act by Illuminati","when": "2026-12-15T22:00","venue": "Convocation Hall","org": "Techfest · Opening Ceremony","day": 0,"place": "w52511756","note": "10 PM onwards."
+},{"id": "tf26-d0-2","name": "Zerocode Wildcards","when": "2026-12-15T09:00","venue": "SOM Auditorium","org": "Techfest · Competition","day": 0,"end": "17:00","place": "w52511383"
+},{"id": "tf26-d0-3","name": "InnovateX","when": "2026-12-15T09:00","venue": "LC 202, LT 104, 105, 106, 201, Lecture Hall Complex","org": "Techfest · Competition","day": 0,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d0-4","name": "Agentic AI in BFSI","when": "2026-12-15T09:00","venue": "LH 101, Lecture Hall Complex","org": "Techfest · Competition","day": 0,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d0-5","name": "LQ Ideathon","when": "2026-12-15T09:00","venue": "LT 002, 003, 004, Lecture Hall Complex","org": "Techfest · Competition","day": 0,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d0-6","name": "EV Infra & Green Mobility AI Challenge","when": "2026-12-15T09:00","venue": "LT 101, 102, 103, Lecture Hall Complex","org": "Techfest · Competition","day": 0,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d0-7","name": "Meshmerize Wildcard","when": "2026-12-15T09:00","venue": "LT 005, 006, Lecture Hall Complex","org": "Techfest · Competition","day": 0,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d0-8","name": "Smart DB Design Challenge","when": "2026-12-15T09:00","venue": "LT 205, 206, Lecture Hall Complex","org": "Techfest · Competition","day": 0,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d0-9","name": "Aeromodelling","when": "2026-12-15T09:00","venue": "Gymkhana Grounds","org": "Techfest · Competition","day": 0,"end": "17:00","place": "w573291581"
+},{"id": "tf26-d0-10","name": "The Wrecking Ball Challenge","when": "2026-12-15T09:00","venue": "Gulmohar Gardens","org": "Techfest · Competition","day": 0,"end": "17:00","place": "w52511381"
+},{"id": "tf26-d0-11","name": "IFT","when": "2026-12-15T09:00","venue": "Volleyball Court, Old SAC","org": "Techfest · Competition","day": 0,"end": "17:00","at": [
+19.13503,
+72.913872
+]
+},{"id": "tf26-d0-12","name": "Ignite (Campus Alliance)","when": "2026-12-15T09:30","venue": "LC 201, Lecture Hall Complex","org": "Techfest · Competition","day": 0,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-13","name": "Lecture: Raj Subramaniam","when": "2026-12-16T13:00","venue": "Convocation Hall","org": "Techfest · Lecture","day": 1,"end": "14:00","place": "w52511756","note": "President and CEO of FedEx.","alias": "fedex"
+},{"id": "tf26-d1-14","name": "Auto Expo","when": "2026-12-16T09:00","venue": "K.V. Ground","org": "Techfest · Exhibition","day": 1,"end": "17:00","place": "w556314751"
+},{"id": "tf26-d1-15","name": "International Exhibitions","when": "2026-12-16T09:00","venue": "K.V. Ground","org": "Techfest · Exhibition","day": 1,"end": "17:00","place": "w556314751"
+},{"id": "tf26-d1-16","name": "Int'l Humanoid Conclave","when": "2026-12-16T14:00","venue": "Convocation Hall","org": "Techfest · Exhibition","day": 1,"end": "15:00","place": "w52511756","alias": "humanoid, robots"
+},{"id": "tf26-d1-17","name": "Technoholix: Skeleton Dance Crew + Neon Bubble Artist","when": "2026-12-16T22:00","venue": "Convocation Hall","org": "Techfest · Technoholix","day": 1,"place": "w52511756","note": "10 PM onwards.","alias": "technoholix"
+},{"id": "tf26-d1-18","name": "Tech Expo","when": "2026-12-16T09:00","venue": "LHC Parking","org": "Techfest · Tech Expo","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-19","name": "Gamers League","when": "2026-12-16T10:00","venue": "Old Swimming Pool","org": "Techfest · E-Sports","day": 1,"end": "22:00","at": [
+19.135687,
+72.913178
+],"note": "10 AM to 4 PM, then again in the evening till 10 PM.","alias": "esports, e-sports, gaming"
+},{"id": "tf26-d1-20","name": "International Summit","when": "2026-12-16T09:30","venue": "FC Kohli Auditorium, KReSIT","org": "Techfest · Summit","day": 1,"end": "12:00","place": "w52511386"
+},{"id": "tf26-d1-21","name": "International AI Conference","when": "2026-12-16T14:00","venue": "FC Kohli Auditorium, KReSIT","org": "Techfest · Summit","day": 1,"end": "17:00","place": "w52511386"
+},{"id": "tf26-d1-22","name": "Robowars (morning)","when": "2026-12-16T09:00","venue": "Open Air Theatre (OAT)","org": "Techfest · Robowars","day": 1,"end": "15:00","place": "n5880343475","note": "Qualifiers, 8 kg, 15 kg, 30 kg and 60 kg semi finals, artist performance. Also 5 to 10 PM.","alias": "robowars, robo wars, qualifiers, 8 kg, 15 kg, 30 kg, 60 kg, artist performance"
+},{"id": "tf26-d1-23","name": "Robowars (evening)","when": "2026-12-16T17:00","venue": "Open Air Theatre (OAT)","org": "Techfest · Robowars","day": 1,"end": "22:00","place": "n5880343475","note": "Qualifiers, 8 kg, 15 kg, 30 kg and 60 kg semi finals, artist performance.","alias": "robowars, robo wars, qualifiers, 8 kg, 15 kg, 30 kg, 60 kg, artist performance"
+},{"id": "tf26-d1-24","name": "Robowars Live Screening","when": "2026-12-16T18:00","venue": "Hockey Ground","org": "Techfest · Robowars","day": 1,"place": "w659864925","note": "6 PM onwards.","alias": "robowars"
+},{"id": "tf26-d1-25","name": "Aeromodelling","when": "2026-12-16T09:00","venue": "Gymkhana Grounds","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w573291581"
+},{"id": "tf26-d1-26","name": "LQ Ideathon","when": "2026-12-16T09:00","venue": "LT 002, 003, 004, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-27","name": "Agentic AI in BFSI","when": "2026-12-16T09:00","venue": "LH 101, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-28","name": "Code Auditor","when": "2026-12-16T09:00","venue": "LT 102, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-29","name": "Namma Space","when": "2026-12-16T09:00","venue": "LT 101, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-30","name": "AgentX","when": "2026-12-16T09:00","venue": "LT 103, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-31","name": "InnovateX","when": "2026-12-16T09:00","venue": "LT 104, 105, 106, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-32","name": "The India @71/100 Challenge","when": "2026-12-16T09:00","venue": "LT 201, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-33","name": "Eco Circuit","when": "2026-12-16T09:00","venue": "LT 203, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-34","name": "Smart DB Design Challenge","when": "2026-12-16T09:00","venue": "LT 206, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-35","name": "AyushTech Innovate","when": "2026-12-16T09:00","venue": "LT 302, 303, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-36","name": "The Future-Cool Challenge","when": "2026-12-16T09:00","venue": "LT 304, 305, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-37","name": "TrueFoundry Forge-a-thon","when": "2026-12-16T09:00","venue": "LT 306, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-38","name": "Perceptron Hackathon","when": "2026-12-16T09:00","venue": "DSSE Conference 1, DSSE 105","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w1522807789"
+},{"id": "tf26-d1-39","name": "AI for Technology Readiness","when": "2026-12-16T09:00","venue": "DSSE Conference 2, DSSE 206","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w1522807789"
+},{"id": "tf26-d1-40","name": "National Probability Challenge","when": "2026-12-16T09:00","venue": "DSSE 310","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w1522807789"
+},{"id": "tf26-d1-41","name": "EV Infra & Green Mobility AI Challenge","when": "2026-12-16T09:00","venue": "LT 204, 205, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-42","name": "ZeroCode Wildcard","when": "2026-12-16T09:00","venue": "SOM Auditorium","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w52511383"
+},{"id": "tf26-d1-43","name": "Meshmerize Wildcard","when": "2026-12-16T09:00","venue": "LT 005, 006, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-44","name": "ThetaShift Wildcard","when": "2026-12-16T09:00","venue": "LA Foyer, ground floor, Lecture Hall Complex","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d1-45","name": "RoboReach Wildcard","when": "2026-12-16T09:00","venue": "Civil Parking Lot","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w315588849"
+},{"id": "tf26-d1-46","name": "IDRL","when": "2026-12-16T10:00","venue": "Gymkhana Grounds","org": "Techfest · Competition","day": 1,"end": "17:00","place": "w573291581"
+},{"id": "tf26-d1-47","name": "Drone Soccer","when": "2026-12-16T10:00","venue": "Back Lawns","org": "Techfest · Competition","day": 1,"end": "22:00","place": "w52511856","note": "The brochure just says \"Back Lawns\"; the pin is at SAC (SAC Backlawns). Check with volunteers if unsure."
+},{"id": "tf26-d1-48","name": "Robo Soccer","when": "2026-12-16T10:00","venue": "Civil Parking Lot","org": "Techfest · Competition","day": 1,"end": "20:00","place": "w315588849"
+},{"id": "tf26-d1-49","name": "The Urban Autonomous Mobility Challenge","when": "2026-12-16T09:00","venue": "SOM","org": "Techfest · Competition","day": 1,"end": "19:00","place": "w52511383"
+},{"id": "tf26-d1-50","name": "IFT","when": "2026-12-16T09:00","venue": "Volleyball Court, Old SAC","org": "Techfest · Competition","day": 1,"end": "18:00","at": [
+19.13503,
+72.913872
+]
+},{"id": "tf26-d1-51","name": "The Wrecking Ball Challenge","when": "2026-12-16T09:00","venue": "Gulmohar Gardens","org": "Techfest · Competition","day": 1,"end": "18:00","place": "w52511381"
+},{"id": "tf26-d1-52","name": "Silent Disco","when": "2026-12-16T09:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 1,"end": "16:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d1-53","name": "VR Gaming","when": "2026-12-16T09:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 1,"end": "16:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d1-54","name": "Laser Tag","when": "2026-12-16T09:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 1,"end": "16:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d1-55","name": "Racing Simulation","when": "2026-12-16T09:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 1,"end": "16:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d1-56","name": "PlayStation 5","when": "2026-12-16T09:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 1,"end": "16:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d1-57","name": "Paintball","when": "2026-12-16T09:00","venue": "L&T NCC Grounds","org": "Techfest · Ozone","day": 1,"end": "16:00","place": "w52511856","note": "The L&T NCC Grounds are not marked on this map; the pin is at SAC, which the brochure map shows next to them.","alias": "ozone"
+},{"id": "tf26-d1-58","name": "Eliminator","when": "2026-12-16T09:00","venue": "L&T NCC Grounds","org": "Techfest · Ozone","day": 1,"end": "16:00","place": "w52511856","note": "The L&T NCC Grounds are not marked on this map; the pin is at SAC, which the brochure map shows next to them.","alias": "ozone"
+},{"id": "tf26-d1-59","name": "Arcade Basketball","when": "2026-12-16T09:00","venue": "Old Swimming Pool","org": "Techfest · Ozone","day": 1,"end": "16:00","at": [
+19.135687,
+72.913178
+],"alias": "ozone"
+},{"id": "tf26-d1-60","name": "Go Karting","when": "2026-12-16T09:00","venue": "Hostel 15 Basketball Court","org": "Techfest · Ozone","day": 1,"end": "16:00","place": "w266456155","note": "The pin is at Hostel 15; the basketball court is in the hostel area.","alias": "ozone, karting"
+},{"id": "tf26-d1-61","name": "Racing Car Simulation","when": "2026-12-16T09:00","venue": "Hostel 15 Basketball Court","org": "Techfest · Ozone","day": 1,"end": "16:00","place": "w266456155","note": "The pin is at Hostel 15; the basketball court is in the hostel area.","alias": "ozone, karting"
+},{"id": "tf26-d1-62","name": "Stargazing","when": "2026-12-16T23:00","venue": "Hostel 15 Basketball Court","org": "Techfest · Ozone","day": 1,"end": "01:00","place": "w266456155","note": "11 PM to 1 AM. The pin is at Hostel 15; the basketball court is in the hostel area.","alias": "ozone, stars"
+},{"id": "tf26-d1-63","name": "Ozone late night","when": "2026-12-16T23:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 1,"end": "02:00","place": "w52511856","note": "Some Ozone games open again late at night; check which ones at the venue.","alias": "ozone, night"
+},{"id": "tf26-d2-64","name": "Auto Expo","when": "2026-12-17T09:00","venue": "K.V. Ground","org": "Techfest · Exhibition","day": 2,"end": "17:00","place": "w556314751"
+},{"id": "tf26-d2-65","name": "International Exhibitions","when": "2026-12-17T09:00","venue": "K.V. Ground","org": "Techfest · Exhibition","day": 2,"end": "17:00","place": "w556314751"
+},{"id": "tf26-d2-66","name": "Technoholix: LED Percussionist & Unreal Crew","when": "2026-12-17T22:00","venue": "Convocation Hall","org": "Techfest · Technoholix","day": 2,"place": "w52511756","note": "10 PM onwards.","alias": "technoholix"
+},{"id": "tf26-d2-67","name": "Tech Expo","when": "2026-12-17T09:00","venue": "LHC Parking","org": "Techfest · Tech Expo","day": 2,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d2-68","name": "Gamers League","when": "2026-12-17T10:00","venue": "Old Swimming Pool","org": "Techfest · E-Sports","day": 2,"end": "22:00","at": [
+19.135687,
+72.913178
+],"note": "10 AM to 4 PM, then again in the evening till 10 PM.","alias": "esports, e-sports, gaming"
+},{"id": "tf26-d2-69","name": "International Summit","when": "2026-12-17T09:30","venue": "FC Kohli Auditorium, KReSIT","org": "Techfest · Summit","day": 2,"end": "12:00","place": "w52511386"
+},{"id": "tf26-d2-70","name": "International AI Conference","when": "2026-12-17T14:00","venue": "FC Kohli Auditorium, KReSIT","org": "Techfest · Summit","day": 2,"end": "17:00","place": "w52511386"
+},{"id": "tf26-d2-71","name": "Robowars Finals (morning)","when": "2026-12-17T09:00","venue": "Open Air Theatre (OAT)","org": "Techfest · Robowars","day": 2,"end": "15:00","place": "n5880343475","note": "Qualifiers, 8 kg, 15 kg, 30 kg and 60 kg finals, artist performance. Also 5 to 10 PM.","alias": "robowars, robo wars, qualifiers, 8 kg, 15 kg, 30 kg, 60 kg, artist performance, finals"
+},{"id": "tf26-d2-72","name": "Robowars Finals (evening)","when": "2026-12-17T17:00","venue": "Open Air Theatre (OAT)","org": "Techfest · Robowars","day": 2,"end": "22:00","place": "n5880343475","note": "Qualifiers, 8 kg, 15 kg, 30 kg and 60 kg finals, artist performance.","alias": "robowars, robo wars, qualifiers, 8 kg, 15 kg, 30 kg, 60 kg, artist performance, finals"
+},{"id": "tf26-d2-73","name": "Robowars Live Screening","when": "2026-12-17T18:00","venue": "Hockey Ground","org": "Techfest · Robowars","day": 2,"place": "w659864925","note": "6 PM onwards.","alias": "robowars"
+},{"id": "tf26-d2-74","name": "TWMUN Opening Ceremony","when": "2026-12-17T08:00","venue": "LT PCSA","org": "Techfest · TWMUN","day": 2,"end": "09:00","place": "w52640861","alias": "mun, model united nations"
+},{"id": "tf26-d2-75","name": "TWMUN Sessions","when": "2026-12-17T09:00","venue": "Lecture Hall Complex (LHC)","org": "Techfest · TWMUN","day": 2,"end": "18:00","place": "w315477932","alias": "mun, model united nations"
+},{"id": "tf26-d2-76","name": "Aeromodelling","when": "2026-12-17T09:00","venue": "Gymkhana Grounds","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w573291581"
+},{"id": "tf26-d2-77","name": "OLL Robotics Championship","when": "2026-12-17T09:00","venue": "LC 101, 102, LT 005, 006, LH Foyer 1st floor, Lecture Hall Complex","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d2-78","name": "Campus to Cloud Hackathon","when": "2026-12-17T09:00","venue": "LH 301, Lecture Hall Complex","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d2-79","name": "Code Auditor","when": "2026-12-17T09:00","venue": "LT 102, Lecture Hall Complex","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d2-80","name": "Namma Space","when": "2026-12-17T09:00","venue": "LT 101, Lecture Hall Complex","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d2-81","name": "SparkX","when": "2026-12-17T09:00","venue": "LT 302, 303, 304, LC 302, Lecture Hall Complex","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d2-82","name": "The Algo Trading Innovation Challenge","when": "2026-12-17T09:00","venue": "DSSE 105","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w1522807789"
+},{"id": "tf26-d2-83","name": "AI for Technology Readiness","when": "2026-12-17T09:00","venue": "DSSE 206, DSSE Conference 2","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w1522807789"
+},{"id": "tf26-d2-84","name": "Anveshak","when": "2026-12-17T09:00","venue": "DSSE 310","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w1522807789"
+},{"id": "tf26-d2-85","name": "ThetaShift Wildcard","when": "2026-12-17T09:00","venue": "LA Foyer, ground floor, Lecture Hall Complex","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d2-86","name": "RoboReach Wildcard","when": "2026-12-17T09:00","venue": "Civil Parking Lot","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w315588849"
+},{"id": "tf26-d2-87","name": "IFT","when": "2026-12-17T10:00","venue": "Volleyball Court, Old SAC","org": "Techfest · Competition","day": 2,"end": "17:00","at": [
+19.13503,
+72.913872
+]
+},{"id": "tf26-d2-88","name": "IDRL","when": "2026-12-17T10:00","venue": "Gymkhana Grounds","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w573291581"
+},{"id": "tf26-d2-89","name": "Drone Soccer","when": "2026-12-17T10:00","venue": "Back Lawns","org": "Techfest · Competition","day": 2,"end": "22:00","place": "w52511856","note": "The brochure just says \"Back Lawns\"; the pin is at SAC (SAC Backlawns). Check with volunteers if unsure."
+},{"id": "tf26-d2-90","name": "Robo Soccer","when": "2026-12-17T10:00","venue": "Civil Parking Lot","org": "Techfest · Competition","day": 2,"end": "20:00","place": "w315588849"
+},{"id": "tf26-d2-91","name": "The Urban Autonomous Mobility Challenge","when": "2026-12-17T09:00","venue": "SOM","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w52511383"
+},{"id": "tf26-d2-92","name": "Wrecking Ball","when": "2026-12-17T09:00","venue": "Gulmohar Gardens","org": "Techfest · Competition","day": 2,"end": "17:00","place": "w52511381"
+},{"id": "tf26-d2-93","name": "Techfest Innovation Challenge","when": "2026-12-17T08:00","venue": "SOM Auditorium","org": "Techfest · Competition","day": 2,"end": "10:30","place": "w52511383"
+},{"id": "tf26-d2-94","name": "Silent Disco","when": "2026-12-17T09:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 2,"end": "16:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d2-95","name": "VR Gaming","when": "2026-12-17T09:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 2,"end": "16:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d2-96","name": "PlayStation 5","when": "2026-12-17T09:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 2,"end": "16:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d2-97","name": "Racing Simulation","when": "2026-12-17T09:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 2,"end": "16:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d2-98","name": "Laser Tag","when": "2026-12-17T09:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 2,"end": "16:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d2-99","name": "Paintball","when": "2026-12-17T09:00","venue": "L&T NCC Grounds","org": "Techfest · Ozone","day": 2,"end": "16:00","place": "w52511856","note": "The L&T NCC Grounds are not marked on this map; the pin is at SAC, which the brochure map shows next to them.","alias": "ozone"
+},{"id": "tf26-d2-100","name": "Eliminator","when": "2026-12-17T09:00","venue": "L&T NCC Grounds","org": "Techfest · Ozone","day": 2,"end": "16:00","place": "w52511856","note": "The L&T NCC Grounds are not marked on this map; the pin is at SAC, which the brochure map shows next to them.","alias": "ozone"
+},{"id": "tf26-d2-101","name": "Arcade Basketball","when": "2026-12-17T09:00","venue": "Old Swimming Pool","org": "Techfest · Ozone","day": 2,"end": "16:00","at": [
+19.135687,
+72.913178
+],"alias": "ozone"
+},{"id": "tf26-d2-102","name": "Go Karting","when": "2026-12-17T09:00","venue": "Hostel 15 Basketball Court","org": "Techfest · Ozone","day": 2,"end": "16:00","place": "w266456155","note": "The pin is at Hostel 15; the basketball court is in the hostel area.","alias": "ozone, karting"
+},{"id": "tf26-d2-103","name": "Racing Car Simulation","when": "2026-12-17T09:00","venue": "Hostel 15 Basketball Court","org": "Techfest · Ozone","day": 2,"end": "16:00","place": "w266456155","note": "The pin is at Hostel 15; the basketball court is in the hostel area.","alias": "ozone, karting"
+},{"id": "tf26-d2-104","name": "Stargazing","when": "2026-12-17T23:00","venue": "Hostel 15 Basketball Court","org": "Techfest · Ozone","day": 2,"end": "01:00","place": "w266456155","note": "11 PM to 1 AM. The pin is at Hostel 15; the basketball court is in the hostel area.","alias": "ozone, stars"
+},{"id": "tf26-d2-105","name": "Ozone late night","when": "2026-12-17T23:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 2,"end": "02:00","place": "w52511856","note": "Some Ozone games open again late at night; check which ones at the venue.","alias": "ozone, night"
+},{"id": "tf26-d3-106","name": "Lecture: Major RS Sambyal","when": "2026-12-18T10:00","venue": "Convocation Hall","org": "Techfest · Lecture","day": 3,"end": "11:00","place": "w52511756"
+},{"id": "tf26-d3-107","name": "Space Technology Panel","when": "2026-12-18T12:00","venue": "LT PCSA","org": "Techfest · Lecture","day": 3,"end": "13:00","place": "w52640861"
+},{"id": "tf26-d3-108","name": "Biology & Biotechnology Panel","when": "2026-12-18T13:30","venue": "LT PCSA","org": "Techfest · Lecture","day": 3,"end": "14:30","place": "w52640861"
+},{"id": "tf26-d3-109","name": "Lecture: Hon'ble Mr. Justice Dinesh Maheshwari","when": "2026-12-18T15:00","venue": "LT PCSA","org": "Techfest · Lecture","day": 3,"end": "16:00","place": "w52640861"
+},{"id": "tf26-d3-110","name": "Auto Expo","when": "2026-12-18T09:00","venue": "K.V. Ground","org": "Techfest · Exhibition","day": 3,"end": "15:30","place": "w556314751"
+},{"id": "tf26-d3-111","name": "International Exhibitions","when": "2026-12-18T09:00","venue": "K.V. Ground","org": "Techfest · Exhibition","day": 3,"end": "15:30","place": "w556314751"
+},{"id": "tf26-d3-112","name": "Road Show","when": "2026-12-18T15:00","venue": "Main Gate Road, Old SAC area","org": "Techfest · Exhibition","day": 3,"place": "n5880343472","note": "3 PM onwards.","alias": "cars, supercars"
+},{"id": "tf26-d3-113","name": "EDM Night: OXLO, R3HAB, Ritviz","when": "2026-12-18T17:00","venue": "Gymkhana Grounds","org": "Techfest · Closing Ceremony","day": 3,"end": "23:59","place": "w573291581","note": "Gymkhana, 5 PM onwards.","alias": "edm, concert, closing ceremony, dj, oxlo, r3hab, ritviz"
+},{"id": "tf26-d3-114","name": "Tech Expo","when": "2026-12-18T09:00","venue": "LHC Parking","org": "Techfest · Tech Expo","day": 3,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d3-115","name": "Gamers League","when": "2026-12-18T09:30","venue": "Old Swimming Pool","org": "Techfest · E-Sports","day": 3,"end": "17:00","at": [
+19.135687,
+72.913178
+],"alias": "esports, e-sports, gaming"
+},{"id": "tf26-d3-116","name": "International Summit","when": "2026-12-18T11:30","venue": "FC Kohli Auditorium, KReSIT","org": "Techfest · Summit","day": 3,"end": "15:00","place": "w52511386"
+},{"id": "tf26-d3-117","name": "Robowars","when": "2026-12-18T09:00","venue": "SOM","org": "Techfest · Robowars","day": 3,"end": "15:00","place": "w52511383","note": "Entry is first come, first served.","alias": "robowars, robo wars"
+},{"id": "tf26-d3-118","name": "TWMUN Session","when": "2026-12-18T08:30","venue": "Lecture Hall Complex (LHC)","org": "Techfest · TWMUN","day": 3,"end": "17:00","place": "w315477932","alias": "mun, model united nations"
+},{"id": "tf26-d3-119","name": "TWMUN Closing Ceremony","when": "2026-12-18T17:00","venue": "Convocation Hall","org": "Techfest · TWMUN","day": 3,"end": "18:00","place": "w52511756","alias": "mun, model united nations"
+},{"id": "tf26-d3-120","name": "Aeromodelling","when": "2026-12-18T09:00","venue": "Gymkhana Grounds","org": "Techfest · Competition","day": 3,"end": "16:30","place": "w573291581"
+},{"id": "tf26-d3-121","name": "Quantitative Code Conflux","when": "2026-12-18T09:30","venue": "LC 102, Lecture Hall Complex","org": "Techfest · Competition","day": 3,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d3-122","name": "Zero Trust AI","when": "2026-12-18T09:00","venue": "LT 101, 102, Lecture Hall Complex","org": "Techfest · Competition","day": 3,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d3-123","name": "SparkX","when": "2026-12-18T09:00","venue": "LT 302, 303, 304, LC 302, Lecture Hall Complex","org": "Techfest · Competition","day": 3,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d3-124","name": "The Algo Trading Innovation Challenge","when": "2026-12-18T09:00","venue": "DSSE 105, DSSE Conference 1","org": "Techfest · Competition","day": 3,"end": "17:00","place": "w1522807789"
+},{"id": "tf26-d3-125","name": "Anveshak","when": "2026-12-18T09:00","venue": "DSSE 310, DSSE Conference 2","org": "Techfest · Competition","day": 3,"end": "16:00","place": "w1522807789"
+},{"id": "tf26-d3-126","name": "ZeroCode","when": "2026-12-18T09:00","venue": "LA 201, Lecture Hall Complex","org": "Techfest · Competition","day": 3,"end": "10:30","place": "w315477932"
+},{"id": "tf26-d3-127","name": "Meshmerize","when": "2026-12-18T09:00","venue": "LT 005, 006, Lecture Hall Complex","org": "Techfest · Competition","day": 3,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d3-128","name": "ThetaShift","when": "2026-12-18T09:00","venue": "LA Foyer, ground floor, Lecture Hall Complex","org": "Techfest · Competition","day": 3,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d3-129","name": "RoboReach","when": "2026-12-18T09:00","venue": "Civil Parking Lot","org": "Techfest · Competition","day": 3,"end": "17:00","place": "w315588849"
+},{"id": "tf26-d3-130","name": "IFT","when": "2026-12-18T09:00","venue": "Volleyball Court, Old SAC","org": "Techfest · Competition","day": 3,"end": "17:00","at": [
+19.13503,
+72.913872
+]
+},{"id": "tf26-d3-131","name": "Robo Soccer","when": "2026-12-18T10:00","venue": "Civil Parking Lot","org": "Techfest · Competition","day": 3,"end": "17:00","place": "w315588849"
+},{"id": "tf26-d3-132","name": "Techfest Innovation Challenge","when": "2026-12-18T08:00","venue": "SOM Auditorium","org": "Techfest · Competition","day": 3,"end": "10:30","place": "w52511383"
+},{"id": "tf26-d3-133","name": "Ignite (Campus Alliance)","when": "2026-12-18T09:30","venue": "LC 201, Lecture Hall Complex","org": "Techfest · Competition","day": 3,"end": "17:00","place": "w315477932"
+},{"id": "tf26-d3-134","name": "Silent Disco","when": "2026-12-18T10:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 3,"end": "18:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d3-135","name": "VR Gaming","when": "2026-12-18T10:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 3,"end": "18:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d3-136","name": "PlayStation 5","when": "2026-12-18T10:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 3,"end": "18:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d3-137","name": "Racing Simulation","when": "2026-12-18T10:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 3,"end": "18:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d3-138","name": "Laser Tag","when": "2026-12-18T10:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 3,"end": "18:00","place": "w52511856","alias": "ozone"
+},{"id": "tf26-d3-139","name": "Paintball","when": "2026-12-18T10:00","venue": "L&T NCC Grounds","org": "Techfest · Ozone","day": 3,"end": "18:00","place": "w52511856","note": "The L&T NCC Grounds are not marked on this map; the pin is at SAC, which the brochure map shows next to them.","alias": "ozone"
+},{"id": "tf26-d3-140","name": "Eliminator","when": "2026-12-18T10:00","venue": "L&T NCC Grounds","org": "Techfest · Ozone","day": 3,"end": "18:00","place": "w52511856","note": "The L&T NCC Grounds are not marked on this map; the pin is at SAC, which the brochure map shows next to them.","alias": "ozone"
+},{"id": "tf26-d3-141","name": "Arcade Basketball","when": "2026-12-18T10:00","venue": "Old Swimming Pool","org": "Techfest · Ozone","day": 3,"end": "18:00","at": [
+19.135687,
+72.913178
+],"alias": "ozone"
+},{"id": "tf26-d3-142","name": "Go Karting","when": "2026-12-18T10:00","venue": "Hostel 15 Basketball Court","org": "Techfest · Ozone","day": 3,"end": "18:00","place": "w266456155","note": "The pin is at Hostel 15; the basketball court is in the hostel area.","alias": "ozone, karting"
+},{"id": "tf26-d3-143","name": "Racing Car Simulation","when": "2026-12-18T10:00","venue": "Hostel 15 Basketball Court","org": "Techfest · Ozone","day": 3,"end": "18:00","place": "w266456155","note": "The pin is at Hostel 15; the basketball court is in the hostel area.","alias": "ozone, karting"
+},{"id": "tf26-d3-144","name": "Stargazing","when": "2026-12-18T23:00","venue": "Hostel 15 Basketball Court","org": "Techfest · Ozone","day": 3,"end": "01:00","place": "w266456155","note": "11 PM to 1 AM. The pin is at Hostel 15; the basketball court is in the hostel area.","alias": "ozone, stars"
+},{"id": "tf26-d3-145","name": "Ozone late night","when": "2026-12-18T22:00","venue": "SAC Backlawns","org": "Techfest · Ozone","day": 3,"end": "00:30","place": "w52511856","note": "Some Ozone games open again late at night; check which ones at the venue.","alias": "ozone, night"
+}
+]
+}
